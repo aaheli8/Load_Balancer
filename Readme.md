@@ -1,13 +1,26 @@
-## HTTP Load Balancer
-Load balancer helps in distributing incoming requests and traffic across multiple servers.
-It distributes the traffic across multiple sercers across various algorithms.
+# HTTP Load Balancer
+
+A load balancer helps distribute incoming requests and traffic across multiple servers using different algorithms.
 
 ![alt text](image.png)
 
-To setup multiple backends, docker is used. Each backend will run in a separate container.
+## Backends
 
-build: . tells Docker Compose to build an image from the current directory.
+Docker is used to set up multiple backends, with each backend running in a separate container.
 
-Using request library to send HTTP requet to the backend server.
+In the Docker Compose configuration, `build: .` tells Docker Compose to build an image from the current directory.
 
-Host-based routing directs incoming web traffic to different backend servers or services based on the domain name (the HTTP Host header) in the request.
+## Requests
+
+The `requests` library sends HTTP requests to the backend servers.
+
+## Host-based routing
+
+Host-based routing directs incoming web traffic to different backend servers or services based on the domain name in the HTTP `Host` header.
+
+This project has a basic host-based reverse proxy with random backend selection:
+
+- For `www.mango.com`, `loadbalancer.py` randomly chooses `localhost:8081` or `localhost:8082`.
+- For `www.apple.com`, it randomly chooses `localhost:9081` or `localhost:9082`.
+- The proxy sends a new request to the chosen backend and returns its response body and status code.
+- An unrecognized host receives a `404 Not Found` response.
