@@ -24,3 +24,11 @@ This project has a basic host-based reverse proxy with random backend selection:
 - For `www.apple.com`, it randomly chooses `localhost:9081` or `localhost:9082`.
 - The proxy sends a new request to the chosen backend and returns its response body and status code.
 - An unrecognized host receives a `404 Not Found` response.
+
+
+## Health Checks
+It is one of the most important component of a load balancer because it distinguishes between healthy and unhealthy backend servers.
+
+## Manipulating the HTTP Request
+One of the feature of Load balancer is to manipulate parts of HTTP request before it is sent to the backend servers.
+
